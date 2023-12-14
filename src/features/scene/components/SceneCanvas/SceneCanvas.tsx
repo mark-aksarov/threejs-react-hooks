@@ -1,7 +1,9 @@
 import React, { forwardRef } from "react";
 import styles from './SceneCanvas.modules.scss';
 
-const SceneCanvas = forwardRef((props, ref) => {
+type SceneCanvasProps = {};
+
+const SceneCanvas = forwardRef<HTMLCanvasElement, SceneCanvasProps>((props, ref) => {
   return (
     <canvas className={styles.sceneCanvas} ref={ref} />
   )

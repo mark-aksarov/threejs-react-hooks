@@ -1,9 +1,11 @@
 import { Color, Object3D, PCFSoftShadowMap, PerspectiveCamera, ReinhardToneMapping, Scene, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
+import disposeResources from './disposeResources';
+import { SceneManager } from 'src/types';
 
-const createScene = (canvas) => {
+const createSceneManager = (canvas: HTMLCanvasElement): SceneManager => {
   let isRendering = false;
-  const objects = {};
+  const objects: { [key: string]: Object3D; } = {};
 
   const scene = new Scene();
   scene.background = new Color("#ffffff");
@@ -11,7 +13,6 @@ const createScene = (canvas) => {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
-  renderer.physicallyCorrectLights = true;
   renderer.toneMapping = ReinhardToneMapping;
   renderer.toneMappingExposure = 1.5;
 
@@ -31,7 +32,7 @@ const createScene = (canvas) => {
   controls.update();
   controls.addEventListener('change', () => renderer.render(scene, camera));
 
-  const getObjectByKey = (key) => objects[key];
+  const getObjectByKey = (key: string) => objects[key];
 
   const getObjects = () => Object.values(objects);
 
@@ -56,39 +57,26 @@ const createScene = (canvas) => {
 
     isRendering = true;
 
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       renderer.render(scene, camera);
       isRendering = false;
-    }, 15);
+    });
   };
 
-  const addObject = (key, object, parentKey) => {
+  const addObject = (key: string, object: Object3D) => {
     if (!key) {
       throw new Error("key property must be defined");
-    }
-
-    if (!(object instanceof Object3D)) {
-      throw new Error("object must be instance of Object3D");
     }
 
     if (objects[key]) {
       throw new Error(`object with ${key} key already exists`);
     }
 
-    object.userData.key = key;
     objects[key] = object;
-
-    if (parentKey) {
-      object.userData.parentKey = parentKey;
-      const parent = objects[parentKey];
-      parent.add(object);
-    }
-    else {
-      scene.add(object);
-    }
+    scene.add(object);
   }
 
-  const removeObject = (key) => {
+  const removeObject = (key: string) => {
     const object = objects[key];
 
     if (!object) {
@@ -96,29 +84,8 @@ const createScene = (canvas) => {
     }
 
     delete objects[key];
-    if (object.userData.parentKey) {
-      const parent = objects[object.userData.parentKey];
-
-      if (parent) {
-        parent.remove(object);
-      }
-    }
-    else {
-      scene.remove(object);
-    }
-
-    object.traverse(child => {
-      if (child.isMesh) {
-        child.geometry.dispose();
-        if (child.material instanceof Array) {
-          child.material.forEach(m => m.dispose());
-        }
-        else {
-          child.material.dispose();
-        }
-      }
-    });
-    renderer.renderLists.dispose();
+    scene.remove(object);
+    disposeResources(object);
   }
 
   return {
@@ -132,4 +99,4 @@ const createScene = (canvas) => {
   }
 }
 
-export default createScene;
+export default createSceneManager;

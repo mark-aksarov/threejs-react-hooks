@@ -4,7 +4,7 @@ const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
   entry: {
-    app: './src/index.js',
+    app: './src/index.tsx',
   },
   plugins: [
     new HtmlWebpackPlugin({
@@ -28,7 +28,7 @@ module.exports = {
         type: 'asset/resource',
       },
       {
-        test: /\.js$/,
+        test: /\.(js|ts|tsx|jsx)$/,
         include: path.resolve(__dirname, 'src'),
         loader: 'babel-loader',
       },
@@ -37,6 +37,9 @@ module.exports = {
         use: ["style-loader", "css-loader", "sass-loader"],
       },
     ]
+  },
+  resolve: {
+    extensions: ['.js', '.ts', '.tsx', 'jsx']
   },
   optimization: {
     runtimeChunk: 'single',
