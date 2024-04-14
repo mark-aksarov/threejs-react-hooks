@@ -1,19 +1,19 @@
 import { useEffect } from "react";
-import { useScene } from "../context/SceneContext";
+import { useThree } from "../context/ThreeContext";
 
 const useResizeWindow = () => {
-  const scene = useScene();
+  const { resize } = useThree();
 
   useEffect(() => {
     const handleResize = () => {
-      scene.resize();
+      resize();
     }
 
     window.addEventListener("resize", handleResize);
     handleResize();
 
     return () => window.removeEventListener("resize", handleResize);
-  }, [scene]);
+  }, [resize]);
 }
 
 export default useResizeWindow;

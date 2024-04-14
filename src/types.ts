@@ -1,11 +1,10 @@
-import { Camera, Object3D } from "three"
+import { Camera, Renderer, Scene } from "three";
 
-export interface SceneManager {
+export interface ThreeManager {
   resize(): void,
   render(): void,
   getCamera(): Camera,
-  getObjectByKey(key: string): Object3D,
-  getObjects(): Object3D[],
-  addObject(key: string, object: Object3D): void,
-  removeObject(key: string): void
+  getScene(): Scene,
+  getRenderer(): Renderer,
+  addAnimation(fn: () => void): void
 }

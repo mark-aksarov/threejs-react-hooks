@@ -2,7 +2,7 @@
   "compilerOptions": {
     "noImplicitAny": true,
     "module": "es6",
-    "target": "es5",
+    "target": "es2015",
     "jsx": "react",
     "allowJs": true,
     "moduleResolution": "node",
@@ -15,8 +15,8 @@
       "@/common/*": [
         "./src/common/*"
       ],
-      "@/scene/*": [
-        "./src/features/scene/*"
+      "@/three/*": [
+        "./src/features/three/*"
       ]
     }
   }

@@ -9,7 +9,7 @@
         "alias": {
           "@/app": "./src/app",
           "@/common": "./src/common",
-          "@/scene": "./src/features/scene"
+          "@/three": "./src/features/three"
         }
       }
     ]
