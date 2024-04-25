@@ -1,0 +1,55 @@
+@import "./normalize.scss";
+
+@layer base, components;
+
+:root {
+  --color-black: 0 0 0;
+  --color-white: 255 255 255;
+  --color-primary: 146 137 203;
+  --color-primary-grayish: 136 131 169;
+  --color-warning: 255 136 0;
+
+  --space-1: 0.125rem;
+  --space-2: 0.25rem;
+  --space-3: 0.5rem;
+  --space-4: 0.875rem;
+  --space-5: 1rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+
+  --size-2xs: 0.8rem;
+  --size-xs: 0.875rem;
+  --size-sm: 0.9375rem;
+  --size-lg: 1.75rem;
+  --size-xl: 2rem;
+
+  --radius-2xs: 0.2rem;
+  --radius-xs: 0.3rem;
+  --radius-sm: 0.4rem;
+
+  --shadow-xs: 0 1px 4px rgb(0 0 0 / 40%);
+
+  --header-height: 3rem;
+  --z-drawer: 100;
+  --z-overlay: 200;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-height: 3.5rem;
+  }
+}
+
+html,
+body {
+  box-sizing: border-box;
+  font-family: "Fjalla One", sans-serif;
+  overflow: hidden;
+}
+
+*,
+::before,
+::after {
+  box-sizing: inherit;
+}

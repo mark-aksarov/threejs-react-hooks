@@ -8,8 +8,9 @@
         ],
         "alias": {
           "@/app": "./src/app",
-          "@/common": "./src/common",
-          "@/three": "./src/features/three"
+          "@/components": "./src/components",
+          "@/lib": "./src/lib",
+          "@/styles": "./src/styles"
         }
       }
     ]

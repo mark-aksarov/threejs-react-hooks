@@ -1,0 +1,16 @@
+.accordionBody {
+  margin-top: var(--space-5);
+  transition: height 300ms, margin-top 75ms;
+  height: 0;
+  overflow: hidden;
+  background-color: rgb(var(--color-primary-grayish) / 20%);
+
+  .inner {
+    padding: var(--space-5);
+  }
+}
+
+.collapsed {
+  transition: height 300ms, margin-top 300ms 150ms;
+  margin-top: 0;
+}

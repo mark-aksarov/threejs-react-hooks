@@ -12,11 +12,14 @@
       "@/app/*": [
         "./src/app/*"
       ],
-      "@/common/*": [
-        "./src/common/*"
+      "@/components/*": [
+        "./src/components/*"
       ],
-      "@/three/*": [
-        "./src/features/three/*"
+      "@/lib/*": [
+        "./src/lib/*"
+      ],
+      "@/styles/*": [
+        "./src/styles/*"
       ]
     }
   }

@@ -1,0 +1,80 @@
+.sidebar {
+  position: relative;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--header-height);
+  margin-bottom: var(--space-6);
+
+  @media (min-width: 640px) {
+    gap: var(--space-7);
+    margin-bottom: var(--space-8);
+  }
+}
+
+.body {
+  overflow-y: auto;
+  height: calc(100dvh - (var(--space-5) + var(--header-height) + var(--space-6)));
+
+  @media (min-width: 640px) {
+    height: calc(100dvh - (var(--space-7) + var(--header-height) + var(--space-8)));
+  }
+}
+
+.heading {
+  font-size: clamp(var(--size-sm), 7.5vw, var(--size-xl));
+  color: rgb(var(--color-white));
+  text-transform: uppercase;
+  flex-grow: 1;
+  flex-shrink: 0;
+}
+
+.closeButton {
+  width: 2rem;
+  height: 2rem;
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+.githubButton {
+  margin-bottom: var(--space-6);
+}
+
+.hr {
+  border: 0;
+  border-top: 1px solid rgb(var(--color-white));
+  margin-bottom: var(--space-6);
+}
+
+:global {
+  .sidebar-enter {
+    left: -350px;
+    opacity: 0;
+  }
+
+  .sidebar-enter-active {
+    left: 0;
+    opacity: 1;
+    transition: left 500ms, opacity 500ms;
+  }
+
+  .sidebar-enter-done {
+    left: 0;
+    opacity: 1;
+    transition: left 500ms, opacity 500ms;
+  }
+
+  .sidebar-exit {
+    left: 0;
+    opacity: 1;
+  }
+
+  .sidebar-exit-active {
+    left: -350px;
+    opacity: 0;
+    transition: left 500ms, opacity 500ms;
+  }
+}

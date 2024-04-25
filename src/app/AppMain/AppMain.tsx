@@ -1,0 +1,44 @@
+import classNames from 'classnames';
+import React, { useState } from 'react';
+import useBox from '@/lib/hooks/useBox';
+import styles from './AppMain.module.scss';
+import Sidebar from '@/components/Sidebar';
+import useLights from '@/lib/hooks/useLights';
+import Button from '@/components/common/Button';
+import MenuIcon from '@/components/Icons/MenuIcon';
+import useBackground from '@/lib/hooks/useBackground';
+import useResizeWindow from '@/lib/hooks/useResizeWindow';
+
+export default function AppMain() {
+  useResizeWindow();
+  useBox();
+  useLights();
+  useBackground();
+
+  const [showSidebar, setShowSidebar] = useState(true);
+
+  const openSidebarButtonClasses = classNames(
+    styles.openSidebarButton,
+    {
+      [styles.openSidebarButtonHide]: showSidebar
+    }
+  )
+
+  return (
+    <aside className={styles.side}>
+      <Button
+        variant='outlined'
+        color='light'
+        onClick={() => setShowSidebar(true)}
+        className={openSidebarButtonClasses}
+      >
+        <MenuIcon />
+      </Button>
+
+      <Sidebar
+        show={showSidebar}
+        onClose={() => setShowSidebar(false)}
+      />
+    </aside>
+  )
+}

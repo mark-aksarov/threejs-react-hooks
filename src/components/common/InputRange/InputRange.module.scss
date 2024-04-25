@@ -1,0 +1,60 @@
+$color: rgb(var(--color-primary-grayish) / 30%);
+
+.inputRange {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+
+  &>input {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+  }
+
+  &>input:focus {
+    outline: none;
+  }
+
+  @mixin thumb {
+    outline: 3px solid $color;
+    background: rgb(var(--color-white));
+    margin-top: -10px;
+  }
+
+  @mixin track {
+    width: 100%;
+    border-radius: var(--radius-xs);
+  }
+
+  &>input::-webkit-slider-thumb {
+    @include thumb;
+    height: 20px;
+    width: 20px;
+    -webkit-appearance: none;
+  }
+
+  &>input::-moz-range-thumb {
+    @include thumb;
+    height: 14px;
+    width: 14px;
+    -moz-appearance: none;
+  }
+
+  &>input::-webkit-slider-runnable-track {
+    @include track;
+    height: 2px;
+    border: 2px solid $color;
+  }
+
+  &>input::-moz-range-track {
+    @include track;
+    height: 4px;
+    background-color: $color;
+  }
+
+  .value {
+    color: rgb(var(--color-white));
+  }
+}

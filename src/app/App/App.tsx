@@ -1,12 +1,13 @@
-import '@/common/styles/global.scss';
+import '@/styles/global.scss';
 import styles from './App.module.scss';
-import { ThreeManager } from 'src/types';
-import Scene from '@/three/components/Scene';
+import AppMain from '../AppMain/AppMain';
+import { ThreeManager } from 'src/lib/types';
+import { ThreeContext } from '@/lib/context/ThreeContext';
 import React, { useEffect, useRef, useState } from 'react';
-import { ThreeProvider } from '@/three/context/ThreeContext';
-import { CanvasProvider } from '@/three/context/CanvasContext';
-import LoadingOverlay from '@/common/components/LoadingOverlay';
-import createThreeManager from '@/three/utils/createThreeManager';
+import { CanvasContext } from '@/lib/context/CanvasContext';
+import LoadingOverlay from '@/components/common/LoadingOverlay';
+import createThreeManager from '@/lib/utils/createThreeManager';
+import { BoxParamsProvider } from '@/lib/context/BoxParamsContext';
 
 function App() {
   const canvasRef = useRef<HTMLCanvasElement>();
@@ -35,14 +36,16 @@ function App() {
         !isFirstThreeRenderComplete && <LoadingOverlay />
       }
 
-      <CanvasProvider canvasRef={canvasRef}>
+      <CanvasContext.Provider value={canvasRef.current}>
         {
           threeManager &&
-          <ThreeProvider threeManager={threeManager}>
-            <Scene />
-          </ThreeProvider>
+          <ThreeContext.Provider value={threeManager}>
+            <BoxParamsProvider>
+              <AppMain />
+            </BoxParamsProvider>
+          </ThreeContext.Provider>
         }
-      </CanvasProvider>
+      </CanvasContext.Provider>
     </main>
   )
 }
