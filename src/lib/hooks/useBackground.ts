@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import useResolution from "./useResolution";
 import { useThree } from "../context/ThreeContext";
-import { disposeMaterial } from "../utils/disposeResources";
+import { disposeMaterial, disposeObject } from "../utils/disposeResources";
 import { PlaneGeometry, ShaderMaterial, Mesh, Clock, MathUtils } from "three";
 
 export default function useBackground() {
@@ -35,20 +35,31 @@ export default function useBackground() {
         void main() {
           vec2 st = gl_FragCoord.xy/uResolution.xy;
   
-          vec3 color1 = vec3(0.557,0.122,1.0);
-          vec3 color3 = vec3(0.129,0.263,1.);
-          vec3 color2 = vec3(1.,0.525,0.);
+          vec3 color1 = vec3(0.557,0.122,1.0); //purple
+          vec3 color2 = vec3(0.129,0.263,1.);  //blue
+          vec3 color3 = vec3(0.871,0.369,0.063);  //orange
         
-          float a = abs(fract(uTime / 8.0) - 0.5);
+          float a = abs(fract(uTime / 10.0) - 0.5) * 2.0;
 
-          float mixValue1 = distance(st, vec2(a, a));
-          float mixValue2 = distance(st, vec2(1.0-a, 1.0-a));
-          float mixValue3 = distance(st, vec2(0.5-a, 0.5-a));
+          float mixValue1 = distance(st, vec2(0.0, 1.0));
+          float mixValue2 = distance(st, vec2(1.0, 0.0));
+          float mixValue3 = distance(st, vec2(0.0, 0.0));
+          float mixValue4 = distance(st, vec2(1.0, 1.0));
           
-          vec3 color4 = mix(color1, color2, mixValue1);
-          vec3 color5 = mix(color3, color2, mixValue2);
-          vec3 color = mix(color4, color5, mixValue3);
-          
+          vec3 colorBluePurpleGradient1 = mix(color2, color1, mixValue1); //blue at top left
+          vec3 colorBluePurpleGradient2 = mix(color2, color1, mixValue2); //blue at bottom right
+          vec3 colorOrangePurpleGradient1 = mix(color3, color1, mixValue3); //orange at bottom left
+          vec3 colorOrangePurpleGradient2 = mix(color3, color1, mixValue4); //orange at top right
+          vec3 color4 = mix(colorBluePurpleGradient1, colorOrangePurpleGradient1, a);
+          vec3 color5 = mix(colorBluePurpleGradient2, colorOrangePurpleGradient2, a);
+
+          /*
+            below 0.3 color is color4
+            above 0.7 color is color5
+            mix color5 and color6 in range [0.3, 0.7], 
+          */
+          vec3 color = mix(color4, color5, smoothstep(0.3, 0.7, st.x)); 
+
           gl_FragColor = vec4(color, 1.0);
         }
       `,
@@ -101,6 +112,7 @@ export default function useBackground() {
 
     return () => {
       scene.remove(backgroundRef.current);
+      disposeObject(backgroundRef.current);
     }
   }, [])
 
