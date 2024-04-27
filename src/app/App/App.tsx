@@ -1,6 +1,6 @@
 import '@/styles/global.scss';
+import AppMain from '../AppMain';
 import styles from './App.module.scss';
-import AppMain from '../AppMain/AppMain';
 import { ThreeManager } from 'src/lib/types';
 import { ThreeContext } from '@/lib/context/ThreeContext';
 import React, { useEffect, useRef, useState } from 'react';
