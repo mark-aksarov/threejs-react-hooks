@@ -5,13 +5,14 @@ import Button from '@/components/common/Button';
 import Accordion from '@/components/common/Accordion';
 import { CSSTransition } from 'react-transition-group';
 import GithubIcon from '@/components/Icons/GithubIcon';
-import InputRange from '@/components/common/InputRange';
-import FilledRect from '@/components/common/FilledRect';
-import ToggleButton from '@/components/common/ToggleButton';
-import AccordionBody from '@/components/common/AccordionBody';
-import AccordionItem from '@/components/common/AccordionItem';
-import ToggleButtonGroup from '@/components/common/ToggleButtonGroup';
-import AccordionHeader from '@/components/common/AccordionHeader/AccordionHeader';
+import BoxSizeAccordionItem from '../BoxSizeAccordionItem';
+import HillSizeAccordionItem from '../HillSizeAccordionItem';
+import AtomSizeAccordionItem from '../AtomSizeAccordionItem';
+import RoughnessAccordionItem from '../RoughnessAccordionItem';
+import MetalnessAccordionItem from '../MetalnessAccordionItem';
+import ClearcoatAccordionItem from '../ClearcoatAccordionItem';
+import HillHeightAccordionItem from '../HillHeightAccordionItem';
+import ClearcoatRoughnessAccordionItem from '../ClearcoatRoughnessAccordionItem';
 
 interface SidebarProps {
   show: boolean,
@@ -59,138 +60,14 @@ export default function Sidebar({ show, onClose }: SidebarProps) {
           <hr className={styles.hr} />
 
           <Accordion>
-            <AccordionItem id='roughness'>
-              <AccordionHeader>
-                roughness
-              </AccordionHeader>
-              <AccordionBody>
-                <InputRange />
-              </AccordionBody>
-            </AccordionItem>
-
-            <AccordionItem id='metalness'>
-              <AccordionHeader>
-                metalness
-              </AccordionHeader>
-              <AccordionBody>
-                <InputRange />
-              </AccordionBody>
-            </AccordionItem>
-
-            <AccordionItem id='opacity'>
-              <AccordionHeader>
-                opacity
-              </AccordionHeader>
-              <AccordionBody>
-                <InputRange />
-              </AccordionBody>
-            </AccordionItem>
-
-            <AccordionItem id='ior'>
-              <AccordionHeader>
-                ior
-              </AccordionHeader>
-              <AccordionBody>
-                <InputRange />
-              </AccordionBody>
-            </AccordionItem>
-
-            <AccordionItem id='iridescence'>
-              <AccordionHeader>
-                iridescence
-              </AccordionHeader>
-              <AccordionBody>
-                <InputRange />
-              </AccordionBody>
-            </AccordionItem>
-
-            <AccordionItem id='iridescenceIOR'>
-              <AccordionHeader>
-                iridescence IOR
-              </AccordionHeader>
-              <AccordionBody>
-                <InputRange />
-              </AccordionBody>
-            </AccordionItem>
-
-            <AccordionItem id='clearcoat'>
-              <AccordionHeader>
-                clearcoat
-              </AccordionHeader>
-              <AccordionBody>
-                <InputRange />
-              </AccordionBody>
-            </AccordionItem>
-
-            <AccordionItem id='color'>
-              <AccordionHeader>
-                color
-              </AccordionHeader>
-              <AccordionBody>
-                <ToggleButtonGroup initialValue='a54fff'>
-                  <ToggleButton value='a54fff' onClick={() => { }}>
-                    <FilledRect backgroundColor='#a54fff' />
-                  </ToggleButton>
-                  <ToggleButton value='ff854d' onClick={() => { }}>
-                    <FilledRect backgroundColor='#ff854d' />
-                  </ToggleButton>
-                  <ToggleButton value='yellow' onClick={() => { }}>
-                    <FilledRect backgroundColor='#ffff00' />
-                  </ToggleButton>
-                  <ToggleButton value='red' onClick={() => { }}>
-                    <FilledRect backgroundColor='#ff0000' />
-                  </ToggleButton>
-                  <ToggleButton value='blue' onClick={() => { }}>
-                    <FilledRect backgroundColor='#0000ff' />
-                  </ToggleButton>
-                  <ToggleButton value='green' onClick={() => { }}>
-                    <FilledRect backgroundColor='#00ff00' />
-                  </ToggleButton>
-                  <ToggleButton value='black' onClick={() => { }}>
-                    <FilledRect backgroundColor='#000000' />
-                  </ToggleButton>
-                  <ToggleButton value='yellow' onClick={() => { }}>
-                    <FilledRect backgroundColor='#ffff00' />
-                  </ToggleButton>
-                  <ToggleButton value='red' onClick={() => { }}>
-                    <FilledRect backgroundColor='#ff0000' />
-                  </ToggleButton>
-                  <ToggleButton value='blue' onClick={() => { }}>
-                    <FilledRect backgroundColor='#0000ff' />
-                  </ToggleButton>
-                  <ToggleButton value='green' onClick={() => { }}>
-                    <FilledRect backgroundColor='#00ff00' />
-                  </ToggleButton>
-                </ToggleButtonGroup>
-              </AccordionBody>
-            </AccordionItem>
-
-            <AccordionItem id='boxSize'>
-              <AccordionHeader>
-                box size
-              </AccordionHeader>
-              <AccordionBody>
-                <InputRange />
-              </AccordionBody>
-            </AccordionItem>
-
-            <AccordionItem id='atomSize'>
-              <AccordionHeader>
-                atom size
-              </AccordionHeader>
-              <AccordionBody>
-                <InputRange />
-              </AccordionBody>
-            </AccordionItem>
-
-            <AccordionItem id='hillSize'>
-              <AccordionHeader>
-                hill size
-              </AccordionHeader>
-              <AccordionBody>
-                <InputRange />
-              </AccordionBody>
-            </AccordionItem>
+            <RoughnessAccordionItem />
+            <MetalnessAccordionItem />
+            <ClearcoatAccordionItem />
+            <ClearcoatRoughnessAccordionItem />
+            <BoxSizeAccordionItem />
+            <AtomSizeAccordionItem />
+            <HillSizeAccordionItem />
+            <HillHeightAccordionItem />
           </Accordion>
         </div>
       </div>

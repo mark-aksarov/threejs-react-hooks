@@ -55,10 +55,7 @@ const createThreeManager = (canvas: HTMLCanvasElement, onRender: () => void): Th
 
   const renderScene = new RenderPass(scene, camera);
 
-  const bloomPass = new UnrealBloomPass(new Vector2(canvas.offsetWidth / canvas.offsetHeight), 1.5, 0.4, 0.85);
-  bloomPass.threshold = 1;
-  bloomPass.strength = 0.15;
-  bloomPass.radius = 1;
+  const bloomPass = new UnrealBloomPass(new Vector2(canvas.offsetWidth / canvas.offsetHeight), 0.25, 1, 1);
 
   const bloomComposer = new EffectComposer(renderer);
   bloomComposer.renderToScreen = false;

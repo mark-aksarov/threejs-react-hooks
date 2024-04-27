@@ -8,9 +8,11 @@ import Button from '@/components/common/Button';
 import MenuIcon from '@/components/Icons/MenuIcon';
 import useBackground from '@/lib/hooks/useBackground';
 import useResizeWindow from '@/lib/hooks/useResizeWindow';
+import useHillSizeAutoUpdate from '@/lib/hooks/useHillSizeAutoUpdate';
 
 export default function AppMain() {
   useResizeWindow();
+  useHillSizeAutoUpdate();
   useBox();
   useLights();
   useBackground();

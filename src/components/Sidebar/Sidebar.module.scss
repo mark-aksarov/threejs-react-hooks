@@ -12,6 +12,7 @@
   @media (min-width: 640px) {
     gap: var(--space-7);
     margin-bottom: var(--space-8);
+    padding-right: var(--space-3);
   }
 }
 
@@ -21,6 +22,28 @@
 
   @media (min-width: 640px) {
     height: calc(100dvh - (var(--space-7) + var(--header-height) + var(--space-8)));
+    padding-right: var(--space-3);
+
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(var(--color-primary-grayish) / 50%) rgb(var(--color-primary-grayish) / 40%);
+    }
+
+    &::-webkit-scrollbar {
+      width: 0.5rem;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: rgb(var(--color-primary-grayish) / 40%);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgb(var(--color-primary-grayish) / 50%);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: rgb(var(--color-primary-grayish) / 80%);
+    }
   }
 }
 

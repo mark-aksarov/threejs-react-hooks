@@ -1,18 +1,24 @@
 import { useThree } from "../context/ThreeContext";
 import { useCallback, useEffect, useRef } from "react";
 import { useBoxParams } from "../context/BoxParamsContext";
+import { disposeMaterial, disposeObject } from "../utils/disposeResources";
 import * as BufferGeometryUtils from "three/examples/jsm/utils/BufferGeometryUtils";
-import { BoxGeometry, BufferGeometry, MathUtils, Matrix4, Mesh, MeshPhysicalMaterial, NormalBufferAttributes } from "three";
+import { BoxGeometry, BufferGeometry, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, NormalBufferAttributes, Object3D } from "three";
 
 export default function useBox() {
   const { render, getScene, addAnimation, removeAnimation } = useThree();
   const {
     roughness,
-    opacity,
+    metalness,
+    clearcoat,
+    clearcoatRoughness,
     boxSize,
     atomSize,
-    hillSize
+    hillSize,
+    hillHeight
   } = useBoxParams();
+
+  const actualBoxSizeRef = useRef(0);
 
   const createFlatFaceGeometry = useCallback(() => {
     const geometries = [];
@@ -22,7 +28,7 @@ export default function useBox() {
     */
     for (let x = 0; x < boxSize; x += atomSize * 2) {
       for (let z = 0; z < boxSize; z += atomSize * 2) {
-        const boxHeight = 0.1;
+        const boxHeight = 0.01;
 
         const boxGeometry = new BoxGeometry(atomSize, boxHeight, atomSize);
         boxGeometry.applyMatrix4(new Matrix4().makeTranslation(x + atomSize / 2, boxHeight / 2, z + atomSize / 2));
@@ -41,7 +47,7 @@ export default function useBox() {
     */
     for (let x = 0; x < boxSize; x += atomSize * 2) {
       for (let z = 0; z < boxSize; z += atomSize * 2) {
-        let boxHeight = 0.1;
+        let boxHeight = 0.01;
 
         /*
           calculate boxHeight to create hill for each atom
@@ -68,7 +74,7 @@ export default function useBox() {
               const _z = MathUtils.inverseLerp(j1, j2, z) - 0.5;
 
               //calculate box height 
-              boxHeight += Math.exp(-(_x ** 2 + _z ** 2) / (2 * (0.2 ** 2))) * 1.5;
+              boxHeight += Math.exp(-(_x ** 2 + _z ** 2) / (2 * (0.2 ** 2))) * hillHeight;
             }
           }
         }
@@ -81,7 +87,7 @@ export default function useBox() {
 
     const mergedGeometry = BufferGeometryUtils.mergeGeometries(geometries, false);
     return mergedGeometry;
-  }, [boxSize, atomSize, hillSize])
+  }, [boxSize, atomSize, hillSize, hillHeight])
 
   const createBoxGeometry = useCallback((faceGeometryFactory: () => BufferGeometry<NormalBufferAttributes>) => {
     //bottom face
@@ -89,14 +95,14 @@ export default function useBox() {
 
     //face size
     bottomFaceGeometry.computeBoundingBox();
-    const faceSize = bottomFaceGeometry.boundingBox.max.x - bottomFaceGeometry.boundingBox.min.x;
+    actualBoxSizeRef.current = bottomFaceGeometry.boundingBox.max.x - bottomFaceGeometry.boundingBox.min.x;
 
     bottomFaceGeometry.rotateX(Math.PI);
-    bottomFaceGeometry.translate(0, 0, faceSize);
+    bottomFaceGeometry.translate(0, 0, actualBoxSizeRef.current);
 
     //top face
     const topFaceGeometry = faceGeometryFactory();
-    topFaceGeometry.translate(0, faceSize, 0);
+    topFaceGeometry.translate(0, actualBoxSizeRef.current, 0);
 
     //left face
     const leftFaceGeometry = faceGeometryFactory();
@@ -105,7 +111,7 @@ export default function useBox() {
     //right face
     const rightFaceGeometry = faceGeometryFactory();
     rightFaceGeometry.rotateZ(-Math.PI / 2);
-    rightFaceGeometry.translate(faceSize, faceSize, 0);
+    rightFaceGeometry.translate(actualBoxSizeRef.current, actualBoxSizeRef.current, 0);
 
     //front face
     const frontFaceGeometry = faceGeometryFactory();
@@ -114,44 +120,53 @@ export default function useBox() {
     //back face
     const backFaceGeometry = faceGeometryFactory();
     backFaceGeometry.rotateX(Math.PI / 2);
-    backFaceGeometry.translate(0, faceSize, faceSize);
+    backFaceGeometry.translate(0, actualBoxSizeRef.current, actualBoxSizeRef.current);
 
     //merge geometries
     const geometries = [bottomFaceGeometry, topFaceGeometry, leftFaceGeometry, rightFaceGeometry, frontFaceGeometry, backFaceGeometry];
     const mergedGeometry = BufferGeometryUtils.mergeGeometries(geometries, false);
-    mergedGeometry.applyMatrix4(new Matrix4().makeTranslation(-boxSize / 2, -boxSize / 2, -boxSize / 2));
+    mergedGeometry.applyMatrix4(new Matrix4().makeTranslation(-actualBoxSizeRef.current / 2, -actualBoxSizeRef.current / 2, -actualBoxSizeRef.current / 2));
 
     return mergedGeometry;
-  }, [createFlatFaceGeometry, createConvexFaceGeometry])
+  }, [])
 
   const materialRef = useRef<MeshPhysicalMaterial>();
 
   useEffect(() => {
     materialRef.current = new MeshPhysicalMaterial({
-      color: 0xa54fff,
+      color: 0xde5e10,
       emissive: 0xc69bf2,
-      sheenColor: 0xff8800,
-      specularColor: 0xff8800,
-      specularIntensity: 1,
-      emissiveIntensity: 1,
-      roughness: 0.4,
-      metalness: 1,
-      ior: 2.333,
-      iridescence: 1,
-      iridescenceIOR: 2.333,
       transparent: true,
       opacity: 1,
-      reflectivity: 1,
-      sheen: 1,
-      sheenRoughness: 1,
-      clearcoat: 0.6,
-      clearcoatRoughness: 0.2,
-      wireframe: false,
-      vertexColors: false
     });
   }, [])
 
-  const boxRef = useRef<Mesh>();
+  useEffect(() => {
+    materialRef.current.roughness = roughness;
+  }, [roughness])
+
+  useEffect(() => {
+    materialRef.current.metalness = metalness;
+  }, [metalness])
+
+  useEffect(() => {
+    materialRef.current.clearcoat = clearcoat;
+  }, [clearcoat])
+
+  useEffect(() => {
+    materialRef.current.clearcoatRoughness = clearcoatRoughness;
+  }, [clearcoatRoughness])
+
+  //box
+  const boxRef = useRef<Object3D>();
+
+  //hook that creates box
+  const boxMatrixRef = useRef<Matrix4>();
+
+  if (!boxMatrixRef.current) {
+    boxMatrixRef.current = new Matrix4();
+    boxMatrixRef.current.makeTranslation(0, 0, -25);
+  }
 
   useEffect(() => {
     const createGeometries1 = createFlatFaceGeometry;
@@ -169,30 +184,49 @@ export default function useBox() {
     flatBoxGeometry.morphAttributes.position = [];
     flatBoxGeometry.morphAttributes.position[0] = fn();
 
-    boxRef.current = new Mesh(flatBoxGeometry, materialRef.current);
-    boxRef.current.position.set(0, 0, -25);
-    boxRef.current.renderOrder = 999;
-    boxRef.current.onBeforeRender = function (renderer) { renderer.clearDepth(); };
-    boxRef.current.layers.set(1);
-    boxRef.current.morphTargetInfluences[0] = 0;
+    //box
+    boxRef.current = new Object3D();
+    boxRef.current.applyMatrix4(boxMatrixRef.current);
 
     const scene = getScene();
     scene.add(boxRef.current);
 
-    return () => {
-      scene.remove(boxRef.current);
-    }
-  }, [render, getScene, addAnimation, createFlatFaceGeometry, createConvexFaceGeometry, createBoxGeometry])
+    //box outer
+    const boxOuter = new Mesh(flatBoxGeometry, materialRef.current);
+    boxOuter.layers.set(1);
+    boxOuter.morphTargetInfluences[0] = 0;
+    boxOuter.renderOrder = 999;
+    boxRef.current.add(boxOuter);
 
+    //box inner
+    const boxInnerGeometry = new BoxGeometry(actualBoxSizeRef.current, actualBoxSizeRef.current, actualBoxSizeRef.current);
+    const boxInnerMaterial = new MeshBasicMaterial({ color: 0xff61e7 });
+    const boxInner = new Mesh(boxInnerGeometry, boxInnerMaterial);
+    boxInner.layers.set(1);
+    boxInner.renderOrder = 1000;
+    boxInner.onBeforeRender = function (renderer) { renderer.clearDepth(); };
+    boxRef.current.add(boxInner);
+
+    return () => {
+      boxMatrixRef.current = boxRef.current.matrix.clone();
+      scene.remove(boxRef.current);
+      disposeObject(boxRef.current);
+      disposeMaterial(boxInnerMaterial);
+    }
+  }, [render, getScene, createFlatFaceGeometry, createConvexFaceGeometry, createBoxGeometry])
+
+  //hook that animates box
   useEffect(() => {
     let factor = 1;
 
     const animation = () => {
-      if (boxRef.current.morphTargetInfluences[0] < 0 || boxRef.current.morphTargetInfluences[0] > 1) {
+      const boxOuter = boxRef.current.children[0] as Mesh;
+
+      if (boxOuter.morphTargetInfluences[0] < 0 || boxOuter.morphTargetInfluences[0] > 1) {
         factor *= -1;
       }
 
-      boxRef.current.morphTargetInfluences[0] += 0.01 * factor;
+      boxOuter.morphTargetInfluences[0] += 0.01 * factor;
       boxRef.current.rotateZ(0.012);
       boxRef.current.rotateX(0.007);
     }

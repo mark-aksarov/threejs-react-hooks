@@ -2,26 +2,35 @@ import React, { ReactNode, createContext, useContext, useReducer } from 'react';
 
 interface BoxParams {
   roughness: number,
-  opacity: number,
+  metalness: number,
+  clearcoat: number,
+  clearcoatRoughness: number,
   boxSize: number,
   atomSize: number,
-  hillSize: number
+  hillSize: number,
+  hillHeight: number
 }
 
 const initialBoxParams = {
   roughness: 0.4,
-  opacity: 1,
-  boxSize: 10,
-  atomSize: 0.1,
-  hillSize: 2,
+  metalness: 1,
+  clearcoat: 0.6,
+  clearcoatRoughness: 0.2,
+  boxSize: 12,
+  atomSize: 0.2,
+  hillSize: 4,
+  hillHeight: 2
 }
 
 type Action =
   | { type: "changeRoughness"; value: BoxParams["roughness"] }
-  | { type: "changeOpacity"; value: BoxParams["opacity"] }
+  | { type: "changeMetalness"; value: BoxParams["metalness"] }
+  | { type: "changeClearcoat"; value: BoxParams["clearcoat"] }
+  | { type: "changeClearcoatRoughness"; value: BoxParams["clearcoatRoughness"] }
   | { type: "changeBoxSize"; value: BoxParams["boxSize"] }
   | { type: "changeAtomSize"; value: BoxParams["atomSize"] }
   | { type: "changeHillSize"; value: BoxParams["hillSize"] }
+  | { type: "changeHillHeight"; value: BoxParams["hillHeight"] }
 
 function boxParamsReducer(params: BoxParams, action: Action): BoxParams {
   switch (action.type) {
@@ -31,10 +40,22 @@ function boxParamsReducer(params: BoxParams, action: Action): BoxParams {
         roughness: action.value
       }
     }
-    case 'changeOpacity': {
+    case 'changeMetalness': {
       return {
         ...params,
-        opacity: action.value
+        metalness: action.value
+      }
+    }
+    case 'changeClearcoat': {
+      return {
+        ...params,
+        clearcoat: action.value
+      }
+    }
+    case 'changeClearcoatRoughness': {
+      return {
+        ...params,
+        clearcoatRoughness: action.value
       }
     }
     case 'changeBoxSize': {
@@ -55,6 +76,12 @@ function boxParamsReducer(params: BoxParams, action: Action): BoxParams {
         hillSize: action.value
       }
     }
+    case 'changeHillHeight': {
+      return {
+        ...params,
+        hillHeight: action.value
+      }
+    }
     default: {
       throw new Error("Unknown action");
     }
@@ -62,7 +89,7 @@ function boxParamsReducer(params: BoxParams, action: Action): BoxParams {
 }
 
 export const BoxParamsContext = createContext<BoxParams>(null);
-export const BoxParamsDispatchContext = createContext(null);
+export const BoxParamsDispatchContext = createContext<React.Dispatch<Action>>(null);
 
 export function BoxParamsProvider({
   children
