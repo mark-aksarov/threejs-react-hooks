@@ -1,0 +1,19 @@
+.message {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  color: rgb(var(--color-white));
+  background-color: rgb(var(--color-primary));
+  padding: var(--space-5);
+  display: none;
+  z-index: 1;
+
+  @media (max-height: 500px) and (min-aspect-ratio: 13/9) {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--size-lg);
+    line-height: 1.5;
+  }
+}
