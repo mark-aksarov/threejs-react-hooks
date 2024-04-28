@@ -8,7 +8,7 @@ import { CanvasContext } from '@/lib/context/CanvasContext';
 import LoadingOverlay from '@/components/common/LoadingOverlay';
 import createThreeManager from '@/lib/utils/createThreeManager';
 import { BoxParamsProvider } from '@/lib/context/BoxParamsContext';
-import LandscapePhoneMessage from '@/components/common/LandscapePhoneMessage';
+import LandscapePhoneMessage from '@/components/LandscapePhoneMessage';
 
 function App() {
   const canvasRef = useRef<HTMLCanvasElement>();
