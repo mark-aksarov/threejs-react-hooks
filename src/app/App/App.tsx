@@ -13,7 +13,7 @@ import LandscapePhoneMessage from '@/components/LandscapePhoneMessage';
 function App() {
   const canvasRef = useRef<HTMLCanvasElement>();
 
-  //scene is rendered after threeManager is loaded
+  //AppMain is rendered after threeManager is loaded
   const [threeManager, setThreeManager] = useState<ThreeManager | null>(null);
 
   //the loading overlay is displayed on top of scene until all objects in scene have been drawn.
@@ -30,27 +30,24 @@ function App() {
   }, []);
 
   return (
-    <>
+    <div className={styles.app}>
       <LandscapePhoneMessage />
-      <main className={styles.main}>
-        <canvas className={styles.canvas} ref={canvasRef} />
+      <canvas className={styles.canvas} ref={canvasRef} />
 
-        {
-          !isFirstThreeRenderComplete && <LoadingOverlay />
-        }
+      {
+        !isFirstThreeRenderComplete && <LoadingOverlay />
+      }
 
-        <CanvasContext.Provider value={canvasRef.current}>
-          {
-            threeManager &&
-            <ThreeContext.Provider value={threeManager}>
-              <BoxParamsProvider>
-                <AppMain />
-              </BoxParamsProvider>
-            </ThreeContext.Provider>
-          }
-        </CanvasContext.Provider>
-      </main>
-    </>
+      <CanvasContext.Provider value={canvasRef.current}>
+        <ThreeContext.Provider value={threeManager}>
+          <BoxParamsProvider>
+            {
+              threeManager && <AppMain />
+            }
+          </BoxParamsProvider>
+        </ThreeContext.Provider>
+      </CanvasContext.Provider>
+    </div>
   )
 }
 
