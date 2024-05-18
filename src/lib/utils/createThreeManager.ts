@@ -167,6 +167,8 @@ const createThreeManager = (canvas: HTMLCanvasElement, onRender: () => void): Th
 
   const getRenderer = () => renderer;
 
+  const getBloomPass = () => bloomPass;
+
   const resize = () => {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
@@ -204,6 +206,7 @@ const createThreeManager = (canvas: HTMLCanvasElement, onRender: () => void): Th
     getCamera,
     getScene,
     getRenderer,
+    getBloomPass,
     addAnimation,
     removeAnimation
   }

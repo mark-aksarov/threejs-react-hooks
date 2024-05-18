@@ -12,6 +12,9 @@ import RoughnessAccordionItem from '../RoughnessAccordionItem';
 import MetalnessAccordionItem from '../MetalnessAccordionItem';
 import ClearcoatAccordionItem from '../ClearcoatAccordionItem';
 import HillHeightAccordionItem from '../HillHeightAccordionItem';
+import BloomRadiusAccordionItem from '../BloomRadiusAccordionItem';
+import BloomStrengthAccordionItem from '../BloomStrengthAccordionItem';
+import BloomThresholdAccordionItem from '../BloomThresholdAccordionItem';
 import ClearcoatRoughnessAccordionItem from '../ClearcoatRoughnessAccordionItem';
 
 interface SidebarProps {
@@ -60,6 +63,9 @@ export default function Sidebar({ show, onClose }: SidebarProps) {
           <hr className={styles.hr} />
 
           <Accordion>
+            <BloomStrengthAccordionItem />
+            <BloomThresholdAccordionItem />
+            <BloomRadiusAccordionItem />
             <RoughnessAccordionItem />
             <MetalnessAccordionItem />
             <ClearcoatAccordionItem />
