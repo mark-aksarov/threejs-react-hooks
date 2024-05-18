@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { MathUtils, SpotLight } from "three";
 import { useThree } from "../context/ThreeContext";
+import { disposeObject } from "../utils/disposeResources";
 
 export default function useLights() {
   const { render, getScene } = useThree();
@@ -28,7 +29,16 @@ export default function useLights() {
     light3.target.updateMatrixWorld();
     light3.layers.set(1);
     scene.add(light3);
-
     render();
+
+    return () => {
+      scene.remove(light1);
+      scene.remove(light2);
+      scene.remove(light3);
+      disposeObject(light1);
+      disposeObject(light2);
+      disposeObject(light3);
+      render();
+    }
   }, [render, getScene])
 }
