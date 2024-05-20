@@ -55,6 +55,8 @@ $color: rgb(var(--color-primary-grayish) / 30%);
   }
 
   .value {
+    width: 2.5rem;
+    text-align: end;
     color: rgb(var(--color-white));
   }
 }

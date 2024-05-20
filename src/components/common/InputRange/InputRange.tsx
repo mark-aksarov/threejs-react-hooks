@@ -35,7 +35,7 @@ export default function InputRange({
       />
 
       <span className={styles.value}>
-        {value}
+        {value.toFixed(2)}
       </span>
     </div>
   )
