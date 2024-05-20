@@ -109,12 +109,14 @@ export default function useBackground() {
 
     const scene = getScene();
     scene.add(backgroundRef.current);
+    render();
 
     return () => {
       scene.remove(backgroundRef.current);
       disposeObject(backgroundRef.current);
+      render();
     }
-  }, [getScene])
+  }, [getScene, render])
 
   //scale background whenever resolution changes
   useEffect(() => {

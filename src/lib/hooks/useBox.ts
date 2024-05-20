@@ -130,8 +130,10 @@ export default function useBox() {
     return mergedGeometry;
   }, [])
 
+  //material
   const materialRef = useRef<MeshPhysicalMaterial>();
 
+  //create material
   useEffect(() => {
     materialRef.current = new MeshPhysicalMaterial({
       color: 0xde5e10,
@@ -141,33 +143,37 @@ export default function useBox() {
     });
   }, [])
 
+  //update roughness
   useEffect(() => {
     materialRef.current.roughness = roughness;
   }, [roughness])
 
+  //update metalness
   useEffect(() => {
     materialRef.current.metalness = metalness;
   }, [metalness])
 
+  //update clearcoat
   useEffect(() => {
     materialRef.current.clearcoat = clearcoat;
   }, [clearcoat])
 
+  //update clearcoatRoughness
   useEffect(() => {
     materialRef.current.clearcoatRoughness = clearcoatRoughness;
   }, [clearcoatRoughness])
 
   //box
   const boxRef = useRef<Object3D>();
+  const boxMatrixRef = useRef<Matrix4>(null);
 
-  //hook that creates box
-  const boxMatrixRef = useRef<Matrix4>();
-
-  if (!boxMatrixRef.current) {
+  //initialize the boxMatrixRef
+  if (boxMatrixRef.current === null) {
     boxMatrixRef.current = new Matrix4();
     boxMatrixRef.current.makeTranslation(0, 0, -25);
   }
 
+  //create box
   useEffect(() => {
     const createGeometries1 = createFlatFaceGeometry;
     const createGeometries2 = createConvexFaceGeometry;
@@ -207,15 +213,18 @@ export default function useBox() {
     boxInner.onBeforeRender = function (renderer) { renderer.clearDepth(); };
     boxRef.current.add(boxInner);
 
+    render();
+
     return () => {
       boxMatrixRef.current = boxRef.current.matrix.clone();
       scene.remove(boxRef.current);
       disposeObject(boxRef.current);
       disposeMaterial(boxInnerMaterial);
+      render();
     }
   }, [render, getScene, createFlatFaceGeometry, createConvexFaceGeometry, createBoxGeometry])
 
-  //hook that animates box
+  //animate box
   useEffect(() => {
     let factor = 1;
 
