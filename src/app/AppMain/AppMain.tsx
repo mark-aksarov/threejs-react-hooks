@@ -8,10 +8,14 @@ import Button from '@/components/common/Button';
 import MenuIcon from '@/components/Icons/MenuIcon';
 import useIsDesktop from '@/lib/hooks/useIsDesktop';
 import useBackground from '@/lib/hooks/useBackground';
+import { useThree } from '@/lib/context/ThreeContext';
 import useResizeWindow from '@/lib/hooks/useResizeWindow';
+import LoadingOverlay from '@/components/common/LoadingOverlay';
 import useHillSizeAutoUpdate from '@/lib/hooks/useHillSizeAutoUpdate';
 
 export default function AppMain() {
+  //the loading overlay is displayed on top of scene until all objects in scene have been drawn.
+  const { isFirstRenderComplete } = useThree();
   useResizeWindow();
   useHillSizeAutoUpdate();
   useBox();
@@ -29,20 +33,26 @@ export default function AppMain() {
   )
 
   return (
-    <aside className={styles.side}>
-      <Button
-        variant='outlined'
-        color='light'
-        onClick={() => setShowSidebar(true)}
-        className={openSidebarButtonClasses}
-      >
-        <MenuIcon />
-      </Button>
+    <>
+      {
+        !isFirstRenderComplete && <LoadingOverlay />
+      }
 
-      <Sidebar
-        show={showSidebar}
-        onClose={() => setShowSidebar(false)}
-      />
-    </aside>
+      <aside className={styles.side}>
+        <Button
+          variant='outlined'
+          color='light'
+          onClick={() => setShowSidebar(true)}
+          className={openSidebarButtonClasses}
+        >
+          <MenuIcon />
+        </Button>
+
+        <Sidebar
+          show={showSidebar}
+          onClose={() => setShowSidebar(false)}
+        />
+      </aside>
+    </>
   )
 }

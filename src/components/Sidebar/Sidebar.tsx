@@ -2,6 +2,7 @@ import React from 'react';
 import styles from './Sidebar.module.scss';
 import CloseIcon from '../Icons/CloseIcon';
 import Button from '@/components/common/Button';
+import { useThree } from '@/lib/context/ThreeContext';
 import Accordion from '@/components/common/Accordion';
 import { CSSTransition } from 'react-transition-group';
 import GithubIcon from '@/components/Icons/GithubIcon';
@@ -13,6 +14,7 @@ import MetalnessAccordionItem from '../MetalnessAccordionItem';
 import ClearcoatAccordionItem from '../ClearcoatAccordionItem';
 import HillHeightAccordionItem from '../HillHeightAccordionItem';
 import BloomRadiusAccordionItem from '../BloomRadiusAccordionItem';
+import { useBoxParamsDispatch } from '@/lib/context/BoxParamsContext';
 import BloomStrengthAccordionItem from '../BloomStrengthAccordionItem';
 import BloomThresholdAccordionItem from '../BloomThresholdAccordionItem';
 import ClearcoatRoughnessAccordionItem from '../ClearcoatRoughnessAccordionItem';
@@ -23,6 +25,14 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ show, onClose }: SidebarProps) {
+  const dispatch = useBoxParamsDispatch();
+  const { resetBloomParams } = useThree();
+
+  const reset = () => {
+    dispatch({ type: "reset" });
+    resetBloomParams();
+  }
+
   return (
     <CSSTransition
       in={show}
@@ -75,6 +85,15 @@ export default function Sidebar({ show, onClose }: SidebarProps) {
             <HillSizeAccordionItem />
             <HillHeightAccordionItem />
           </Accordion>
+
+          <Button
+            variant='outlined'
+            color='light'
+            className={styles.githubButton}
+            onClick={reset}
+          >
+            reset
+          </Button>
         </div>
       </div>
     </CSSTransition>

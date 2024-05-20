@@ -1,20 +1,16 @@
+import React, { ChangeEvent } from "react";
 import InputRange from "./common/InputRange";
 import AccordionBody from "./common/AccordionBody";
 import AccordionItem from "./common/AccordionItem";
-import React, { ChangeEvent, useState } from "react";
 import { useThree } from "@/lib/context/ThreeContext";
 import AccordionHeader from "./common/AccordionHeader/AccordionHeader";
 
 export default function BloomStrengthAccordionItem() {
-  const { getBloomPass, render } = useThree();
-  const bloomPass = getBloomPass();
-  const [strength, setStrength] = useState(bloomPass.strength);
+  const { bloomStrength, setBloomStrength } = useThree();
 
   const changeStrength = (e: ChangeEvent<HTMLInputElement>) => {
     const newStrength = parseFloat(e.target.value);
-    bloomPass.strength = newStrength;
-    setStrength(newStrength);
-    render();
+    setBloomStrength(newStrength);
   }
 
   return (
@@ -28,7 +24,7 @@ export default function BloomStrengthAccordionItem() {
           step={0.05}
           min={0}
           max={1}
-          value={strength}
+          value={bloomStrength}
           onChanging={changeStrength}
         />
       </AccordionBody>

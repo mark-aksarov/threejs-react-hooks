@@ -1,20 +1,16 @@
+import React, { ChangeEvent } from "react";
 import InputRange from "./common/InputRange";
 import AccordionBody from "./common/AccordionBody";
 import AccordionItem from "./common/AccordionItem";
-import React, { ChangeEvent, useState } from "react";
 import { useThree } from "@/lib/context/ThreeContext";
 import AccordionHeader from "./common/AccordionHeader/AccordionHeader";
 
 export default function BloomRadiusAccordionItem() {
-  const { getBloomPass, render } = useThree();
-  const bloomPass = getBloomPass();
-  const [radius, setRadius] = useState(bloomPass.radius);
+  const { bloomRadius, setBloomRadius } = useThree();
 
   const changeRadius = (e: ChangeEvent<HTMLInputElement>) => {
     const newRadius = parseFloat(e.target.value);
-    bloomPass.radius = newRadius;
-    setRadius(newRadius);
-    render();
+    setBloomRadius(newRadius);
   }
 
   return (
@@ -28,7 +24,7 @@ export default function BloomRadiusAccordionItem() {
           step={0.05}
           min={0}
           max={1}
-          value={radius}
+          value={bloomRadius}
           onChanging={changeRadius}
         />
       </AccordionBody>

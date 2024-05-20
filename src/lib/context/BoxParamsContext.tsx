@@ -31,6 +31,7 @@ type Action =
   | { type: "changeAtomSize"; value: BoxParams["atomSize"] }
   | { type: "changeHillSize"; value: BoxParams["hillSize"] }
   | { type: "changeHillHeight"; value: BoxParams["hillHeight"] }
+  | { type: "reset" }
 
 function boxParamsReducer(params: BoxParams, action: Action): BoxParams {
   switch (action.type) {
@@ -81,6 +82,9 @@ function boxParamsReducer(params: BoxParams, action: Action): BoxParams {
         ...params,
         hillHeight: action.value
       }
+    }
+    case 'reset': {
+      return initialBoxParams;
     }
     default: {
       throw new Error("Unknown action");

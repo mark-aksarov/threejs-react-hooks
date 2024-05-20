@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { useCanvas } from "../context/CanvasContext";
+import { useGetCanvas } from "../context/CanvasContext";
 
 export default function useResolution() {
-  const canvas = useCanvas();
-  const [resolution, setResolution] = useState({ x: canvas.offsetWidth, y: canvas.offsetHeight });
+  const getCanvas = useGetCanvas();
+  const [resolution, setResolution] = useState({ x: 1, y: 1 });
 
   //the resolution changes whenever window is resized
   useEffect(() => {
+    const canvas = getCanvas();
     const handleResize = () => {
       setResolution({ x: canvas.offsetWidth, y: canvas.offsetHeight });
     }
@@ -15,7 +16,7 @@ export default function useResolution() {
     handleResize();
 
     return () => window.removeEventListener("resize", handleResize);
-  }, [canvas]);
+  }, [useGetCanvas]);
 
   return resolution;
 }

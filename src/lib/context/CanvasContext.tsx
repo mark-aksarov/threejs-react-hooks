@@ -1,7 +1,8 @@
-import { createContext, useContext } from 'react';
+import { RefObject, createContext, useCallback, useContext } from 'react';
 
-export const CanvasContext = createContext<HTMLCanvasElement>(null);
+export const CanvasContext = createContext<RefObject<HTMLCanvasElement>>(null);
 
-export const useCanvas = () => {
-  return useContext(CanvasContext);
+export const useGetCanvas = () => {
+  const canvasRef = useContext(CanvasContext);
+  return useCallback(() => canvasRef.current, [canvasRef])
 }
