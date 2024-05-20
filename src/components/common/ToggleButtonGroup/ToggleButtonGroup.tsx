@@ -1,5 +1,5 @@
 import styles from './ToggleButtonGroup.module.scss';
-import React, { ReactNode, useMemo, useState } from "react";
+import React, { ReactNode, useCallback, useMemo, useState } from "react";
 import { ToggleButtonGroupContext } from "@/lib/context/ToggleButtonGroupContext";
 
 export default function ToggleButtonGroup({
@@ -11,9 +11,9 @@ export default function ToggleButtonGroup({
 }) {
   const [selectedValue, setSelectedValue] = useState<string>(initialValue);
 
-  const toggle = (value: string) => {
+  const toggle = useCallback((value: string) => {
     setSelectedValue(value)
-  }
+  }, []);
 
   const contextValue = useMemo<ToggleButtonGroupContext>(
     () => ({

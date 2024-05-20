@@ -8,7 +8,7 @@ export default function useHillSizeAutoUpdate() {
   const hillSizes = useHillSizes();
 
   useEffect(() => {
-    let newHillSize = hillSizes.reduce((a, b) => Math.abs(b - selectedHillSize) < Math.abs(a - selectedHillSize) ? b : a);
+    const newHillSize = hillSizes.reduce((a, b) => Math.abs(b - selectedHillSize) < Math.abs(a - selectedHillSize) ? b : a);
     dispatch({ type: "changeHillSize", value: newHillSize });
   }, [selectedHillSize, dispatch, hillSizes]);
 }

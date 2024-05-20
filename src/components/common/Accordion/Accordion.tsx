@@ -1,5 +1,5 @@
-import React, { ReactNode, useMemo, useState } from "react";
 import { AccordionContext } from "@/lib/context/AccordionContext";
+import React, { ReactNode, useCallback, useMemo, useState } from "react";
 
 interface AccordionProps {
   className?: string,
@@ -12,13 +12,13 @@ export default function Accordion({
 }: AccordionProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const toggle = (id: string) => {
+  const toggle = useCallback((id: string) => {
     if (expandedId === id) {
       setExpandedId(null);
     } else {
       setExpandedId(id);
     }
-  };
+  }, [expandedId]);
 
   const contextValue = useMemo<AccordionContext>(
     () => ({

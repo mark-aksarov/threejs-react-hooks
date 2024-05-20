@@ -121,7 +121,7 @@ const createThreeManager = (canvas: HTMLCanvasElement, onRender: () => void): Th
   }
 
   const removeAnimation = (fn: () => void) => {
-    for (var i = 0; i < animations.length; i++) {
+    for (let i = 0; i < animations.length; i++) {
       if (animations[i] === fn) {
         animations.splice(i, 1);
         break;

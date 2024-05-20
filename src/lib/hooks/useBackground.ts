@@ -114,17 +114,17 @@ export default function useBackground() {
       scene.remove(backgroundRef.current);
       disposeObject(backgroundRef.current);
     }
-  }, [])
+  }, [getScene])
 
   //scale background whenever resolution changes
   useEffect(() => {
     const camera = getCamera();
 
-    var distance = Math.abs(camera.position.z) - Math.abs(backgroundZRef.current);
-    var aspect = resolution.x / resolution.y;
+    const distance = Math.abs(camera.position.z) - Math.abs(backgroundZRef.current);
+    const aspect = resolution.x / resolution.y;
     const fovRad = MathUtils.degToRad(camera.fov);
-    var height = 2 * Math.tan(fovRad / 2) * distance;
-    var width = height * aspect;
+    const height = 2 * Math.tan(fovRad / 2) * distance;
+    const width = height * aspect;
 
     backgroundRef.current.scale.set(width, height, 1);
 
