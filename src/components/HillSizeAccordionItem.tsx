@@ -4,7 +4,7 @@ import AccordionBody from "./common/AccordionBody";
 import AccordionItem from "./common/AccordionItem";
 import useHillSizes from "@/lib/hooks/useHillSizes";
 import ToggleButtonGroup from "./common/ToggleButtonGroup";
-import AccordionHeader from "./common/AccordionHeader/AccordionHeader";
+import AccordionHeader from "./common/AccordionHeader";
 import { useBoxParams, useBoxParamsDispatch } from "@/lib/context/BoxParamsContext";
 
 export default function HillSizeAccordionItem() {

@@ -1,16 +1,16 @@
 import classNames from "classnames";
 import styles from './AccordionBody.module.scss';
-import { AccordionContext } from "@/lib/context/AccordionContext";
-import { AccordionItemContext } from "@/lib/context/AccordionItemContext";
-import React, { ReactNode, useContext, useEffect, useRef, useState } from "react";
+import { useAccordion } from "@/lib/context/AccordionContext";
+import { useAccordionItem } from "@/lib/context/AccordionItemContext";
+import React, { ReactNode, useEffect, useRef, useState } from "react";
 
 export default function AccordionBody({
   children
 }: {
   children: ReactNode
 }) {
-  const { expandedId } = useContext(AccordionContext);
-  const { id } = useContext(AccordionItemContext);
+  const { expandedId } = useAccordion();
+  const { id } = useAccordionItem();
   const [height, setHeight] = useState<number | string>(0);
   const ref = useRef<HTMLDivElement>(null);
   const expanded = expandedId === id;

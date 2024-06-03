@@ -1,8 +1,8 @@
 import Button from '../Button';
 import classNames from 'classnames';
+import React, { ReactNode } from 'react';
 import styles from './ToggleButton.module.scss';
-import React, { ReactNode, useContext } from 'react';
-import { ToggleButtonGroupContext } from '@/lib/context/ToggleButtonGroupContext';
+import { useToggleButtonGroup } from '@/lib/context/ToggleButtonGroupContext';
 
 export type ToggleButtonProps = {
   value: string,
@@ -18,7 +18,7 @@ export default function ToggleButton({
   className,
   children
 }: ToggleButtonProps) {
-  const { selectedValue, toggle } = useContext(ToggleButtonGroupContext);
+  const { selectedValue, toggle } = useToggleButtonGroup();
 
   const handleClick = () => {
     toggle(value);

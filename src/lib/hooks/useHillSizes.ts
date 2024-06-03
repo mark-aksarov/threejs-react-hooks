@@ -22,6 +22,8 @@ export default function useHillSizes() {
         return [2.2, 5.5, 11];
       case 12:
         return [2, 3, 4, 6, 12];
+      default:
+        throw new Error("unknown boxSize value")
     }
   }, [boxSize])
 } 

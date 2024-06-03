@@ -92,8 +92,8 @@ function boxParamsReducer(params: BoxParams, action: Action): BoxParams {
   }
 }
 
-export const BoxParamsContext = createContext<BoxParams>(null);
-export const BoxParamsDispatchContext = createContext<React.Dispatch<Action>>(null);
+export const BoxParamsContext = createContext<BoxParams | null>(null);
+export const BoxParamsDispatchContext = createContext<React.Dispatch<Action> | null>(null);
 
 export function BoxParamsProvider({
   children
@@ -115,9 +115,13 @@ export function BoxParamsProvider({
 }
 
 export function useBoxParams() {
-  return useContext(BoxParamsContext);
+  const object = useContext(BoxParamsContext);
+  if (!object) { throw new Error("useBoxParams must be used within a Provider") }
+  return object;
 }
 
 export function useBoxParamsDispatch() {
-  return useContext(BoxParamsDispatchContext);
+  const object = useContext(BoxParamsDispatchContext);
+  if (!object) { throw new Error("useBoxParamsDispatch must be used within a Provider") }
+  return object;
 }

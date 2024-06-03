@@ -18,6 +18,7 @@ import { useBoxParamsDispatch } from '@/lib/context/BoxParamsContext';
 import BloomStrengthAccordionItem from '../BloomStrengthAccordionItem';
 import BloomThresholdAccordionItem from '../BloomThresholdAccordionItem';
 import ClearcoatRoughnessAccordionItem from '../ClearcoatRoughnessAccordionItem';
+import { useBloomParamsDispatch } from '@/lib/context/BloomParamsContext';
 
 interface SidebarProps {
   show: boolean,
@@ -25,12 +26,12 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ show, onClose }: SidebarProps) {
-  const dispatch = useBoxParamsDispatch();
-  const { resetBloomParams } = useThree();
+  const boxParamsDispatch = useBoxParamsDispatch();
+  const bloomParamsDispatch = useBloomParamsDispatch();
 
   const reset = () => {
-    dispatch({ type: "reset" });
-    resetBloomParams();
+    boxParamsDispatch({ type: "reset" });
+    bloomParamsDispatch({ type: "reset" });
   }
 
   return (

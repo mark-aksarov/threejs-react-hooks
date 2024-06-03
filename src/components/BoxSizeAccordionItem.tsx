@@ -2,7 +2,7 @@ import InputRange from "./common/InputRange";
 import AccordionBody from "./common/AccordionBody";
 import AccordionItem from "./common/AccordionItem";
 import React, { ChangeEvent, useState } from "react";
-import AccordionHeader from "./common/AccordionHeader/AccordionHeader";
+import AccordionHeader from "./common/AccordionHeader";
 import { useBoxParams, useBoxParamsDispatch } from "@/lib/context/BoxParamsContext";
 
 export default function BoxSizeAccordionItem() {

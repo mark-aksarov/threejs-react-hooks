@@ -2,15 +2,16 @@ import React, { ChangeEvent } from "react";
 import InputRange from "./common/InputRange";
 import AccordionBody from "./common/AccordionBody";
 import AccordionItem from "./common/AccordionItem";
-import { useThree } from "@/lib/context/ThreeContext";
-import AccordionHeader from "./common/AccordionHeader/AccordionHeader";
+import AccordionHeader from "./common/AccordionHeader";
+import { useBloomParams, useBloomParamsDispatch } from "@/lib/context/BloomParamsContext";
 
 export default function BloomThresholdAccordionItem() {
-  const { bloomThreshold, setBloomThreshold } = useThree();
+  const { threshold } = useBloomParams();
+  const dispatch = useBloomParamsDispatch();
 
   const changeThreshold = (e: ChangeEvent<HTMLInputElement>) => {
     const newThreshold = parseFloat(e.target.value);
-    setBloomThreshold(newThreshold);
+    dispatch({ type: "changeThreshold", value: newThreshold });
   }
 
   return (
@@ -24,7 +25,7 @@ export default function BloomThresholdAccordionItem() {
           step={0.05}
           min={0}
           max={1}
-          value={bloomThreshold}
+          value={threshold}
           onChanging={changeThreshold}
         />
       </AccordionBody>

@@ -4,7 +4,7 @@ import { useThree } from "../context/ThreeContext";
 import { disposeObject } from "../utils/disposeResources";
 
 export default function useLights() {
-  const { render, getScene } = useThree();
+  const { getScene } = useThree();
 
   useEffect(() => {
     const scene = getScene();
@@ -29,7 +29,6 @@ export default function useLights() {
     light3.target.updateMatrixWorld();
     light3.layers.set(1);
     scene.add(light3);
-    render();
 
     return () => {
       scene.remove(light1);
@@ -38,7 +37,6 @@ export default function useLights() {
       disposeObject(light1);
       disposeObject(light2);
       disposeObject(light3);
-      render();
     }
-  }, [render, getScene])
+  }, [getScene])
 }

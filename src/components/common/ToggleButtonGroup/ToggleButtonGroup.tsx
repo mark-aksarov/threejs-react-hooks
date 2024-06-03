@@ -9,7 +9,7 @@ export default function ToggleButtonGroup({
   initialValue?: string,
   children: ReactNode
 }) {
-  const [selectedValue, setSelectedValue] = useState<string>(initialValue);
+  const [selectedValue, setSelectedValue] = useState<string | undefined>(initialValue);
 
   const toggle = useCallback((value: string) => {
     setSelectedValue(value)
