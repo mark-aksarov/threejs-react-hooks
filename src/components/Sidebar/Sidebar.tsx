@@ -2,7 +2,6 @@ import React from 'react';
 import styles from './Sidebar.module.scss';
 import CloseIcon from '../Icons/CloseIcon';
 import Button from '@/components/common/Button';
-import { useThree } from '@/lib/context/ThreeContext';
 import Accordion from '@/components/common/Accordion';
 import { CSSTransition } from 'react-transition-group';
 import GithubIcon from '@/components/Icons/GithubIcon';
