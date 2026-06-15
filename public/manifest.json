@@ -1,6 +1,6 @@
 {
-  "short_name": "threejs-react-hooks-boilerplate",
-  "name": "threejs react hooks boilerplate",
+  "short_name": "threejs-react-hooks",
+  "name": "threejs react hooks",
   "icons": [
     {
       "src": "favicon.ico",

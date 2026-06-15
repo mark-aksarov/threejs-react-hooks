@@ -1,4 +1,6 @@
-﻿# Three.js React Hooks Boilerplate
+﻿![alt text](image.png)
+
+# Three.js React Hooks
 
 A starter project combining **React**, **TypeScript**, **Three.js**, and **Webpack** with a hook-driven architecture.
 

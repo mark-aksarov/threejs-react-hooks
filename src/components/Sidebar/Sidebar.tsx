@@ -48,7 +48,7 @@ export default function Sidebar({ show, onClose }: SidebarProps) {
       >
         <div className={styles.header}>
           <h1 className={styles.heading}>
-            react three boilerplate
+            three react hooks
           </h1>
           <Button
             variant='outlined'
