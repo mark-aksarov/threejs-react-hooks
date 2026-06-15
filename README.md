@@ -2,7 +2,7 @@
 
 # Three.js React Hooks
 
-A starter project combining **React**, **TypeScript**, **Three.js**, and **Webpack** with a hook-driven architecture.
+A starter project combining **React**, **TypeScript**, and **Three.js**.
 
 This project demonstrates a responsive 3D scene with interactive controls powered by custom React hooks and context providers.
 
