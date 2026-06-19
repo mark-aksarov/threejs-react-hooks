@@ -1,10 +1,10 @@
-﻿![alt text](image.png)
-
-# Three.js React Hooks
+﻿# Three.js React Hooks
 
 A starter project combining **React**, **TypeScript**, and **Three.js**.
 
 This project demonstrates a responsive 3D scene with interactive controls powered by custom React hooks and context providers.
+
+Live demo: https://mark-aksarov.github.io/threejs-react-hooks
 
 ## Getting Started
 
