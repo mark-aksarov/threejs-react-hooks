@@ -1,27 +1,27 @@
-import React from 'react';
-import styles from './Sidebar.module.scss';
-import CloseIcon from '../Icons/CloseIcon';
-import Button from '@/components/common/Button';
-import Accordion from '@/components/common/Accordion';
-import { CSSTransition } from 'react-transition-group';
-import GithubIcon from '@/components/Icons/GithubIcon';
-import BoxSizeAccordionItem from '../BoxSizeAccordionItem';
-import HillSizeAccordionItem from '../HillSizeAccordionItem';
-import AtomSizeAccordionItem from '../AtomSizeAccordionItem';
-import RoughnessAccordionItem from '../RoughnessAccordionItem';
-import MetalnessAccordionItem from '../MetalnessAccordionItem';
-import ClearcoatAccordionItem from '../ClearcoatAccordionItem';
-import HillHeightAccordionItem from '../HillHeightAccordionItem';
-import BloomRadiusAccordionItem from '../BloomRadiusAccordionItem';
-import { useBoxParamsDispatch } from '@/lib/context/BoxParamsContext';
-import BloomStrengthAccordionItem from '../BloomStrengthAccordionItem';
-import BloomThresholdAccordionItem from '../BloomThresholdAccordionItem';
-import ClearcoatRoughnessAccordionItem from '../ClearcoatRoughnessAccordionItem';
-import { useBloomParamsDispatch } from '@/lib/context/BloomParamsContext';
+import React from "react";
+import styles from "./Sidebar.module.scss";
+import CloseIcon from "../Icons/CloseIcon";
+import Button from "@/components/common/Button";
+import Accordion from "@/components/common/Accordion";
+import { CSSTransition } from "react-transition-group";
+import GithubIcon from "@/components/Icons/GithubIcon";
+import BoxSizeAccordionItem from "../BoxSizeAccordionItem";
+import HillSizeAccordionItem from "../HillSizeAccordionItem";
+import AtomSizeAccordionItem from "../AtomSizeAccordionItem";
+import RoughnessAccordionItem from "../RoughnessAccordionItem";
+import MetalnessAccordionItem from "../MetalnessAccordionItem";
+import ClearcoatAccordionItem from "../ClearcoatAccordionItem";
+import HillHeightAccordionItem from "../HillHeightAccordionItem";
+import BloomRadiusAccordionItem from "../BloomRadiusAccordionItem";
+import { useBoxParamsDispatch } from "@/lib/context/BoxParamsContext";
+import BloomStrengthAccordionItem from "../BloomStrengthAccordionItem";
+import BloomThresholdAccordionItem from "../BloomThresholdAccordionItem";
+import ClearcoatRoughnessAccordionItem from "../ClearcoatRoughnessAccordionItem";
+import { useBloomParamsDispatch } from "@/lib/context/BloomParamsContext";
 
 interface SidebarProps {
-  show: boolean,
-  onClose: () => void
+  show: boolean;
+  onClose: () => void;
 }
 
 export default function Sidebar({ show, onClose }: SidebarProps) {
@@ -31,7 +31,7 @@ export default function Sidebar({ show, onClose }: SidebarProps) {
   const reset = () => {
     boxParamsDispatch({ type: "reset" });
     bloomParamsDispatch({ type: "reset" });
-  }
+  };
 
   return (
     <CSSTransition
@@ -41,18 +41,12 @@ export default function Sidebar({ show, onClose }: SidebarProps) {
       mountOnEnter
       unmountOnExit
     >
-      <div
-        aria-modal={true}
-        role='dialog'
-        className={styles.sidebar}
-      >
+      <div aria-modal={true} role="dialog" className={styles.sidebar}>
         <div className={styles.header}>
-          <h1 className={styles.heading}>
-            three react hooks
-          </h1>
+          <h1 className={styles.heading}>three react hooks</h1>
           <Button
-            variant='outlined'
-            color='light'
+            variant="outlined"
+            color="light"
             className={styles.closeButton}
             onClick={onClose}
           >
@@ -62,8 +56,10 @@ export default function Sidebar({ show, onClose }: SidebarProps) {
 
         <div className={styles.body}>
           <Button
-            variant='outlined'
-            color='light'
+            variant="outlined"
+            color="light"
+            tag="a"
+            href="https://github.com/mark-aksarov/threejs-react-hooks"
             className={styles.githubButton}
           >
             <GithubIcon />
@@ -87,8 +83,8 @@ export default function Sidebar({ show, onClose }: SidebarProps) {
           </Accordion>
 
           <Button
-            variant='outlined'
-            color='light'
+            variant="outlined"
+            color="light"
             className={styles.githubButton}
             onClick={reset}
           >
@@ -97,5 +93,5 @@ export default function Sidebar({ show, onClose }: SidebarProps) {
         </div>
       </div>
     </CSSTransition>
-  )
+  );
 }
