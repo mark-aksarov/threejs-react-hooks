@@ -1,5 +1,6 @@
 {
   "name": "threejs-react-hooks",
+  "homepage": "https://mark-aksarov.github.io/threejs-react-hooks",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -14,6 +15,8 @@
   "scripts": {
     "start": "webpack serve --config webpack.dev.js",
     "build": "webpack --config webpack.prod.js",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
     "lint": "npx eslint src"
   },
   "devDependencies": {
@@ -34,6 +37,7 @@
     "css-loader": "6.8.1",
     "eslint": "8.57.0",
     "eslint-plugin-react": "7.34.1",
+    "gh-pages": "^6.3.0",
     "globals": "15.3.0",
     "html-webpack-plugin": "5.5.0",
     "identity-obj-proxy": "3.0.0",
